@@ -1,0 +1,7 @@
+private*/
+desktop-*/
+.env*
+*.pem
+*.dpapi
+*.jsonl
+*.key

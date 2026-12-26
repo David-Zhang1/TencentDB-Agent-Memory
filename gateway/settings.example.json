@@ -1,0 +1,7 @@
+{
+  "installation": "../desktop",
+  "profile": "local",
+  "scope": [],
+  "proxy": "",
+  "openssl": ""
+}

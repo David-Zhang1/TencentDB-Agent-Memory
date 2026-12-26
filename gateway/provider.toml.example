@@ -1,0 +1,10 @@
+# Isolated provider fragment only. Do not change the default provider.
+[model_providers.tdam_desktop]
+name = "TDAM Codex Desktop · ChatGPT"
+base_url = "https://127.0.0.1:18443/backend-api/codex"
+wire_api = "responses"
+requires_openai_auth = true
+supports_websockets = false
+request_max_retries = 0
+stream_max_retries = 0
+env_http_headers = { "X-Gateway-Key" = "TDAM_GATE" }

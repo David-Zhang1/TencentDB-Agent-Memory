@@ -1,0 +1,8 @@
+[features]
+respect_system_proxy = true
+js_repl = false
+[desktop]
+keepRemoteControlAwakeWhilePluggedIn = true
+runCodexInWindowsSubsystemForLinux = false
+[windows]
+sandbox = "elevated"
