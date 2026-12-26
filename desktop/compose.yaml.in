@@ -1,0 +1,73 @@
+name: @@id@@
+x-common: &common
+  labels: &owner {tdam.desktop.owner: "@@id@@"}
+  networks: [private8c]
+  restart: "no"
+  logging: {driver: none}
+  pull_policy: never
+services:
+  bridge:
+    <<: *common
+    image: &proxy agentmemory/memory-proxy@sha256:83a1463de17a50524f4d297e3d60c0aa08c6bafed3c6ea791ecb86f26878fe89
+    healthcheck: {disable: true}
+    entrypoint: ["node","/bridge.mjs","verify-service"]
+    command: []
+    volumes: ["@@bridge@@:/bridge.mjs:ro","./service:/run/desktop/service:ro","./relay:/run/desktop/relay:ro"]
+  memory-core:
+    <<: *common
+    image: agentmemory/memory-core@sha256:8d8c72cc6eb9dd78665af65c7ca5cba8f266e54e620930e2826e078b1dd6c855
+    networks: [private8c, localextract]
+    ports: ["127.0.0.1:8420:8420"]
+    volumes: ["core:/data/tdai-memory","./core.yaml:/data/config/tdai-gateway.yaml:ro"]
+    environment:
+      TDAI_GATEWAY_PORT: "8420"
+      TDAI_GATEWAY_HOST: 0.0.0.0
+      TDAI_GATEWAY_API_KEY: "@@service@@"
+      TDAI_DATA_DIR: /data/tdai-memory
+      STORE_MODE: sqlite
+      NO_PROXY: "*"
+      no_proxy: "*"
+  memory-hub:
+    <<: *common
+    image: agentmemory/memory-hub@sha256:e0b8ede995e17beb9327504f826e74476c142bf137f478bb7de71a04633d1237
+    networks: [private8c,panel]
+    ports: ["127.0.0.1:8125:8125","127.0.0.1:8424:8424"]
+    volumes: ["hub:/data/knowledge"]
+    environment:
+      PANEL_PORT: "8125"
+      KNOWLEDGE_PORT: "8424"
+      KNOWLEDGE_PUBLIC_BASE_URL: http://127.0.0.1:8424/v3
+      KNOWLEDGE_SERVICE_KEY: "@@service@@"
+      KNOWLEDGE_AUTH_TOKEN: "@@service@@"
+      REMOTE_INSTANCE_ID: default
+      REMOTE_INSTANCE_NAME: Desktop
+      REMOTE_INSTANCE_URL: http://memory-core:8420
+      REMOTE_INSTANCE_KEY: "@@service@@"
+      REMOTE_INSTANCE_PROXY_URL: http://standard:8096
+      LLM_MODE: custom
+      LLM_PROTOCOL: openai
+      LLM_BASE_URL: "@@hubUrl@@"
+      LLM_MODEL: "@@hubModel@@"
+      LLM_API_KEY: "@@hubKey@@"
+      KNOWLEDGE_LLM_BINDING_SYNC: "0"
+      NO_PROXY: "*"
+      no_proxy: "*"
+  standard:
+    <<: *common
+    image: *proxy
+    networks: [private8c,panel]
+    ports: ["127.0.0.1:8096:8096"]
+    volumes: ["./standard.yaml:/data/config.yaml:ro"]
+    environment: {NO_PROXY: "*", no_proxy: "*"}
+  proxy:
+    <<: *common
+    image: *proxy
+    volumes: ["./proxy.yaml:/data/config.yaml:ro"]
+    environment: {NO_PROXY: "*", no_proxy: "*"}
+networks:
+  private8c: {internal: true, labels: *owner}
+  panel: {labels: *owner}
+  localextract: {labels: *owner}
+volumes:
+  core: {labels: *owner}
+  hub: {labels: *owner}

@@ -1,0 +1,21 @@
+{
+  "promptMode": "code",
+  "memory": {
+    "enabled": false,
+    "url": "",
+    "model": "",
+    "key": ""
+  },
+  "hub": {
+    "enabled": false,
+    "url": "",
+    "model": "",
+    "key": ""
+  },
+  "proxy": {
+    "enabled": false,
+    "url": "",
+    "model": "",
+    "key": ""
+  }
+}

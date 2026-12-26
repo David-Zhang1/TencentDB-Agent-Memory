@@ -139,3 +139,20 @@ MemoryCore/scripts/bench-l0-mongo/reports/
 # Local-only: parity snapshots & runtime configs (never commit)
 MemoryProxy/.archive-tmp/
 z_config/
+
+# Codex Desktop local files
+/dist/
+/desktop/private*/
+/gateway/private*/
+/desktop-offline-*/
+*.local.*
+*.pem
+*.key
+*.dpapi
+*.sqlite*
+*.log
+
+/*-Data/
+**/.admin-key*
+**/.tdam-desktop-data
+**/gateway-status.jsonl

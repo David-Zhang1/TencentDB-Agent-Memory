@@ -1,0 +1,12 @@
+private/
+desktop-*/
+*.log
+*.local.*
+.env*
+*.pem
+*.sqlite*
+*.db*
+*.key
+*.jsonl
+
+private-new-*/

@@ -1,0 +1,21 @@
+server: {host: 0.0.0.0, port: 8096, forwardTimeoutMs: 600000}
+upstream: {url: "@@proxyUrl@@", apiKey: "@@proxyKey@@"}
+log: {file: "", level: error, backend: console}
+tdai:
+  enabled: true
+  endpoint: "http://memory-core:8420"
+  serviceId: default
+  apiKey: "@@service@@"
+  memory: {enabled: true, inject: true, writeL0: true, recallL1: true, injectL2L3: true}
+skill: {endpoint: "http://memory-core:8420", serviceToken: "@@service@@"}
+knowledge: {enabled: true, endpoint: "http://memory-core:8420", serviceToken: "@@service@@", serviceId: default}
+auth: {enabled: true, url: "http://bridge:9100", timeoutMs: 6000}
+sessionInit:
+  enabled: true
+  maxRetries: 3
+  injectAgentContext: true
+  injectTaskContext: true
+  headerAutoSelect: {enabled: true, teamHeader: x-team-id, agentHeader: x-agent-id, taskHeader: x-task-id, onMismatch: form}
+costGuard: {enabled: false}
+injection: {enabled: true, injectors: [skill, knowledge, tdai-memory]}
+redis: {enabled: false}
